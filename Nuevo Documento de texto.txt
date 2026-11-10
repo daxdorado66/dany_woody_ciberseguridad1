@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Grupo Aeroportuario · Adopción Digital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #000b1e;
+            color: #00ccff;
+            font-family: Consolas, monospace;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .titulo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0099ff;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        #zonaVideo {
+            position: relative;
+            width: 90%;
+            max-width: 900px;
+            height: 500px;
+            margin: 0 auto;
+            border: 2px solid #0066cc;
+            border-radius: 6px;
+            background: #000;
+            overflow: hidden;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* EFECTO LLUVIA DE CRISTAL */
+        #efecto {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #00ccff, #0066cc);
+            opacity: 0;
+            z-index: 10;
+            animation: lluvia 1.5s linear;
+            display: none;
+        }
+        @keyframes lluvia {
+            0% { transform: translateY(-100%); opacity: 0.8; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .etiqueta {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 20;
+        }
+        .amigable { color: #33ff99; border-left: 3px solid #33ff99; }
+        .seguridad { color: #ff5555; border-left: 3px solid #ff3333; }
+        .pie {
+            margin-top: 15px;
+            color: #0088cc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="titulo">
+        GRUPO AEROPORTUARIO DEL JALISCO<br>
+        ADOPCIÓN DIGITAL · SEGURIDAD AEROPORTUARIA
+    </div>
+
+    <div id="zonaVideo">
+        <div id="efecto"></div>
+        <video id="reproductor" autoplay muted playsinline>
+            Tu navegador no soporta video.
+        </video>
+        <div id="textoEtiqueta" class="etiqueta amigable"></div>
+    </div>
+
+    <div class="pie">DANI WOODY · JEFE DE ADOPCIÓN DIGITAL · VERSIÓN 1.0</div>
+
+    <script>
+        // LISTA ORDENADA TAL CUAL QUISISTE
+        const listaVideos = [
+            {archivo: "video1.mp4", texto: "SISTEMAS AMIGABLES · ACCESO", clase: "amigable"},
+            {archivo: "video2.mp4", texto: "SISTEMAS AMIGABLES · SERVICIOS", clase: "amigable"},
+            {archivo: "video3.mp4", texto: "CIBERSEGURIDAD MÁXIMA · CONTROL", clase: "seguridad"},
+            {archivo: "video4.mp4", texto: "CIBERSEGURIDAD · EQUIPAJE · MONITOREO", clase: "seguridad"},
+            {archivo: "video5.mp4", texto: "SISTEMAS AMIGABLES · ATENCIÓN", clase: "amigable"},
+            {archivo: "video6.mp4", texto: "CIBERSEGURIDAD · SEGURIDAD TOTAL", clase: "seguridad"}
+        ];
+
+        let indiceActual = 0;
+        const reproductor = document.getElementById("reproductor");
+        const efecto = document.getElementById("efecto");
+        const etiqueta = document.getElementById("textoEtiqueta");
+
+        // CARGAR Y CORRER SIGUIENTE
+        function cargarSiguiente() {
+            if (indiceActual >= listaVideos.length) { indiceActual = 0; } // REPETIR SI QUIERES, O QUITAR
+            const item = listaVideos[indiceActual];
+            reproductor.src = item.archivo;
+            etiqueta.textContent = item.texto;
+            etiqueta.className = "etiqueta " + item.clase;
+            reproductor.play();
+        }
+
+        // AL TERMINAR VIDEO → ACTIVAR EFECTO → PASAR AL SIGUIENTE
+        reproductor.onended = () => {
+            efecto.style.display = "block";
+            setTimeout(() => {
+                efecto.style.display = "none";
+                indiceActual++;
+                cargarSiguiente();
+            }, 1600); // TIEMPO DE LA LLUVIA DE CRISTAL
+        };
+
+        // INICIAR AL ABRIR
+        cargarSiguiente();
+    </script>
+
+</body>
+</html>
